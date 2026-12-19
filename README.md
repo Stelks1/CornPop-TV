@@ -55,14 +55,12 @@ Choose **Manage** in the sidebar to hide groups separately for live TV, movies, 
 
 ## Privacy
 
-The [v1.2.0 download](https://github.com/Stelks1/CornPop-TV/releases/tag/v1.2.0) keeps its original profile location. The following paths apply to builds from the current source.
+Builds from the current source keep separate Windows profiles.
 
 | Windows build | Profile folder |
 | --- | --- |
 | Run from source or standard EXE | `%LOCALAPPDATA%\CornPop TV` |
 | Windows release ZIP | `%LOCALAPPDATA%\CornPop TV Beta` |
-
-Close the previous version before opening an updated release. On first launch, the app moves your previous release profile if the Beta folder doesn't already exist.
 
 Windows protects the saved provider login for your user account. Select **Disconnect and forget provider** to remove it. Keep playlist URLs, credentials and profile files out of bug reports.
 

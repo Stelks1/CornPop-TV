@@ -27,13 +27,12 @@ class ProfileTests(unittest.TestCase):
         env = patch.dict(os.environ, LOCALAPPDATA=str(base))
         env.start()
         self.addCleanup(env.stop)
-        stage = base / 'stage'
-        build_release.stage_sources(stage)
+        self.stage = base / 'stage'
+        build_release.stage_sources(self.stage)
         self.standard = load_store(root / 'app')
-        self.beta = load_store(stage)
+        self.beta = load_store(self.stage)
         self.personal = base / 'CornPop TV'
         self.current = base / 'CornPop TV Beta'
-        self.previous = base / self.beta.LEGACY_RELEASE_FOLDER
 
     def test_separate_profiles(self):
         self.assertEqual(self.standard.prepare_profile(), self.personal / 'WebView')
@@ -44,37 +43,22 @@ class ProfileTests(unittest.TestCase):
         self.beta.save({'username': 'test'})
         self.assertEqual(self.beta.path(), self.current / 'provider.dat')
         self.assertEqual(self.standard.load(), {'username': 'local'})
-        self.assertFalse(self.previous.exists())
 
-    def test_upgrade_and_restart(self):
-        storage = self.previous / 'WebView'
-        storage.mkdir(parents=True)
-        (storage / 'preferences').write_bytes(b'fixture')
-        (self.previous / 'provider.dat').write_bytes(self.beta.transform(b'{"username":"test"}', True))
-        self.standard.prepare_profile()
-        self.assertTrue(self.previous.is_dir())
-        for _ in range(2):
-            directory = self.beta.prepare_profile()
-            self.assertEqual((directory / 'preferences').read_bytes(), b'fixture')
-            self.assertEqual(self.beta.load(), {'username': 'test'})
-            self.assertFalse(self.previous.exists())
-
-    def test_preserve_existing_destination(self):
-        self.previous.mkdir()
-        old = self.previous / 'provider.dat'
-        old.write_bytes(b'untouched')
-        self.current.mkdir()
-        self.beta.prepare_profile()
+    def test_clean_release_start(self):
+        storage = self.beta.prepare_profile()
+        self.assertTrue(storage.is_dir())
+        self.assertEqual(storage, self.current / 'WebView')
         self.assertIsNone(self.beta.load())
-        self.assertEqual(old.read_bytes(), b'untouched')
+        self.assertFalse(self.personal.exists())
 
-    def test_locked_profile_can_retry(self):
-        self.previous.mkdir()
-        with patch.object(Path, 'rename', side_effect=PermissionError):
-            with self.assertRaises(PermissionError):
-                self.beta.prepare_profile()
-        self.assertFalse(self.current.exists())
-        self.assertTrue(self.beta.prepare_profile().is_dir())
+    def test_release_restart(self):
+        storage = self.beta.prepare_profile()
+        (storage / 'preferences').write_bytes(b'fixture')
+        self.beta.save({'username': 'demo'})
+        restarted = load_store(self.stage)
+        self.assertEqual(restarted.prepare_profile(), storage)
+        self.assertEqual((storage / 'preferences').read_bytes(), b'fixture')
+        self.assertEqual(restarted.load(), {'username': 'demo'})
 
 
 if __name__ == '__main__':

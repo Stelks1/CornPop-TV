@@ -50,19 +50,17 @@ with ThreadingHTTPServer(('127.0.0.1',0),Fixture) as server, tempfile.TemporaryD
     base=Path(tmp).resolve()
     os.environ['LOCALAPPDATA']=str(base)
     address=f'http://127.0.0.1:{server.server_port}'
-    provider_store.save(dict(server=address,username='legacy',password='fixture'))
-    legacy=provider_store.path().read_bytes()
+    provider_store.save(dict(server=address,username='standard',password='fixture'))
+    standard_login=provider_store.path().read_bytes()
     with zipfile.ZipFile('dist/CornPop-TV-Windows-x64.zip') as z:
         exe=Path(z.extract('CornPop TV.exe',base))
     profile=base/'CornPop TV Beta'
     run(exe,address,'new')
     assert (profile/'WebView').is_dir()
     assert json.loads(provider_store.transform((profile/'provider.dat').read_bytes(),False))['username']=='demo'
-    previous=base/provider_store.LEGACY_RELEASE_FOLDER
-    profile.rename(previous)
     run(exe,address,'restart')
-    assert not previous.exists() and (profile/'WebView').is_dir()
+    assert (profile/'WebView').is_dir()
     assert not (profile/'provider.dat').exists()
-    assert provider_store.path().read_bytes()==legacy and set(users)=={'demo'}
-    print('PASS isolated storage, no legacy login requests, original fixture unchanged')
+    assert provider_store.path().read_bytes()==standard_login and set(users)=={'demo'}
+    print('PASS isolated storage, standard profile unchanged')
     server.shutdown()

@@ -24,7 +24,7 @@ async function check(){
     await wait("performance.getEntriesByType('resource').some(r=>r.name.endsWith('/api/restore')) && !q('#loginSubmit').disabled && q('#accountText').textContent==='Connect provider' && q('#disconnect').hidden");
     await js("q('#connectHero').click()");
     await wait("q('#loginDialog').open && ['playlist','username','password','server'].every(k=>!q('#'+k).value) && !document.querySelector('.card-main')");
-    console.log('PASS blank setup after restore with existing legacy fixture');
+    console.log('PASS release starts signed out with an existing standard profile');
     await js("q('#server').value='"+address+"';q('#username').value='demo';q('#password').value='fixture';q('#loginSubmit').click()");
   }
   await wait("q('#accountText').textContent==='demo' && q('.card-main')?.textContent.includes('Fixture TV')");

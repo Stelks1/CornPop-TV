@@ -26,7 +26,6 @@ No account, channels, or playlists are included.
 CornPop TV remembers your login on this PC using Windows encryption.
 To remove it, click your account and choose Disconnect and forget provider.
 The app keeps its own profile under %LOCALAPPDATA%\CornPop TV Beta.
-Close earlier versions before opening the updated app for the first time.
 
 Requires Windows 10 or 11 (64-bit) with Microsoft Edge WebView2 Runtime.
 No separate browser or Python installation is needed.
