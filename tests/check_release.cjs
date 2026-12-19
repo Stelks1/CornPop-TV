@@ -25,9 +25,9 @@ async function check(){
     await js("q('#connectHero').click()");
     await wait("q('#loginDialog').open && ['playlist','username','password','server'].every(k=>!q('#'+k).value) && !document.querySelector('.card-main')");
     console.log('PASS blank setup after restore with existing legacy fixture');
-    await js("q('#server').value='"+address+"';q('#username').value='friend';q('#password').value='fixture';q('#loginSubmit').click()");
+    await js("q('#server').value='"+address+"';q('#username').value='demo';q('#password').value='fixture';q('#loginSubmit').click()");
   }
-  await wait("q('#accountText').textContent==='friend' && q('.card-main')?.textContent.includes('Fixture TV')");
+  await wait("q('#accountText').textContent==='demo' && q('.card-main')?.textContent.includes('Fixture TV')");
   console.log('PASS test account',mode);
   if(mode==='new'){
     await wait("q('#categoryCount').textContent==='229'");

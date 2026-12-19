@@ -60,9 +60,9 @@ The [v1.2.0 download](https://github.com/Stelks1/CornPop-TV/releases/tag/v1.2.0)
 | Windows build | Profile folder |
 | --- | --- |
 | Run from source or standard EXE | `%LOCALAPPDATA%\CornPop TV` |
-| Shared ZIP | `%LOCALAPPDATA%\CornPop TV Beta` |
+| Windows release ZIP | `%LOCALAPPDATA%\CornPop TV Beta` |
 
-Close the previous version before opening an updated shared build. On first launch, the app moves your previous shared profile if the Beta folder doesn't already exist.
+Close the previous version before opening an updated release. On first launch, the app moves your previous release profile if the Beta folder doesn't already exist.
 
 Windows protects the saved provider login for your user account. Select **Disconnect and forget provider** to remove it. Keep playlist URLs, credentials and profile files out of bug reports.
 
@@ -86,20 +86,18 @@ Build the standard desktop executable in `dist` with
 .\.venv\Scripts\python.exe -m PyInstaller --noconfirm "packaging\CornPop TV.spec"
 ```
 
-To create the Windows distribution with its own profile and bundled notices, run
+To build `dist\CornPop-TV-Windows-x64.zip` with the app, setup instructions, and license notices, run
 
 ```powershell
-.\.venv\Scripts\python.exe packaging\build_friends.py
+.\.venv\Scripts\python.exe packaging\build_release.py
 ```
 
-This writes `dist\CornPop TV - Friends.zip`. The GitHub download uses the filename `CornPop-TV-Windows-x64.zip`.
-
-The profile tests use temporary folders. The guide and packaged app tests use a simulated local provider. The last test requires the distribution ZIP and Node.js 22 or newer.
+The tests use temporary profiles and a simulated local provider. The release check requires the ZIP built above and Node.js 22 or newer.
 
 ```powershell
 .\.venv\Scripts\python.exe tests\test_profiles.py
 .\.venv\Scripts\python.exe tests\test_epg.py
-.\.venv\Scripts\python.exe tests\check_friends.py
+.\.venv\Scripts\python.exe tests\check_release.py
 ```
 
 See the [player guide](app/README.txt) for playback details. Third-party notices are in [app/licenses](app/licenses) and [app/public/vendor](app/public/vendor).

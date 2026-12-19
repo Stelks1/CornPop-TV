@@ -9,6 +9,8 @@ from tempfile import NamedTemporaryFile
 
 # Switched only in the isolated staging directory for the Windows release.
 BETA_BUILD = False
+# Only used to locate the existing profile when upgrading from v1.2.0.
+LEGACY_RELEASE_FOLDER = 'CornPop TV Friends'
 
 
 def profile_dir():
@@ -16,10 +18,10 @@ def profile_dir():
 
 
 def prepare_profile():
-    """Move the shared profile before WebView2 or the server opens any files."""
+    """Move the release profile before WebView2 or the server opens any files."""
     root = profile_dir()
     if BETA_BUILD and not root.exists():
-        previous = root.with_name('CornPop TV Friends')
+        previous = root.with_name(LEGACY_RELEASE_FOLDER)
         if previous.is_dir() and not previous.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
             # On Windows rename never replaces an existing destination.
             try:

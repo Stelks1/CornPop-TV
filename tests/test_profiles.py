@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'packaging'))
-import build_friends
+import build_release
 
 
 def load_store(directory):
@@ -28,12 +28,12 @@ class ProfileTests(unittest.TestCase):
         env.start()
         self.addCleanup(env.stop)
         stage = base / 'stage'
-        build_friends.stage_sources(stage)
+        build_release.stage_sources(stage)
         self.standard = load_store(root / 'app')
         self.beta = load_store(stage)
         self.personal = base / 'CornPop TV'
         self.current = base / 'CornPop TV Beta'
-        self.previous = base / 'CornPop TV Friends'
+        self.previous = base / self.beta.LEGACY_RELEASE_FOLDER
 
     def test_separate_profiles(self):
         self.assertEqual(self.standard.prepare_profile(), self.personal / 'WebView')
