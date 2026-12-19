@@ -10,6 +10,22 @@ A desktop IPTV player for Windows 10 and 11 (64-bit). Connect your own Xtream-co
 
 Playback requires an internet connection and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). The app opens in its own window. The packaged app includes Python.
 
+## Multiview
+
+Watch up to **four channels at once**. The layout adjusts to show only the streams you're watching. With three channels, you can keep the main game large on the left and follow two others on the right.
+
+![Multiview layouts with two screens side by side, three screens with a larger left pane, and four screens in a two-by-two grid](docs/multiview.svg)
+
+1. Start a channel and select **Multiview** above the player.
+2. Select **Add screen**, then choose another channel. Repeat for a third or fourth stream.
+3. Select **Listen** on the screen you want to hear. The other streams stay muted.
+
+Drag **Move** onto another screen to swap their positions, or click **Move** on each of the two screens. To change just one channel, choose its screen under **Play selection in**, then pick a new channel.
+
+Press **T** for **Theater mode** to expand all active screens together. Press **Esc** to leave theater mode. **Exit multiview** closes the extra streams and keeps Screen 1.
+
+Your provider's simultaneous connection limit determines how many streams you can play.
+
 ## Screenshots
 
 These screenshots show the Windows app with fictional channels and programs. Your provider supplies the actual lineup.
@@ -26,14 +42,14 @@ Use **Search programs on now** to find a live show across channels. Select a lis
 
 ![TV guide showing eight channels, a two-hour schedule, and details for the selected program](docs/screenshots/guide.png)
 
-| Manage categories | Schedule guide updates |
-| --- | --- |
-| ![Category manager with two groups hidden and a search field](docs/screenshots/categories.png) | ![EPG settings showing a daily guide refresh at 6 AM](docs/screenshots/schedule.png) |
-| Choose **Manage** in the sidebar to hide groups separately for live TV, movies, and series. Use **Hidden only** to restore them. | Open **EPG settings** in the guide to refresh listings now, at intervals, or at a daily local time while the app is running. |
+### Manage categories
+
+Choose **Manage** in the sidebar to hide groups separately for live TV, movies, and series. Use **Hidden only** to restore them.
+
+<img src="docs/screenshots/categories.png" width="520" alt="Category manager with two groups hidden and a search field">
 
 ## Playback controls
 
-- Watch up to four streams, drag them into position and expand the layout in theater mode. Your provider may limit simultaneous connections.
 - Move a stream to a resizable pop-out with its own volume controls.
 - Select **Clip 30s** to save the available last 30 seconds of live TV as an MP4 in Downloads.
 
