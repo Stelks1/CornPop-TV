@@ -3,7 +3,33 @@ import ctypes
 import json
 import os
 from pathlib import Path
+import stat
 from tempfile import NamedTemporaryFile
+
+
+# Switched only in the isolated staging directory for the Windows release.
+BETA_BUILD = False
+
+
+def profile_dir():
+    return Path(os.environ['LOCALAPPDATA']) / ('CornPop TV Beta' if BETA_BUILD else 'CornPop TV')
+
+
+def prepare_profile():
+    """Move the shared profile before WebView2 or the server opens any files."""
+    root = profile_dir()
+    if BETA_BUILD and not root.exists():
+        previous = root.with_name('CornPop TV Friends')
+        if previous.is_dir() and not previous.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            # On Windows rename never replaces an existing destination.
+            try:
+                previous.rename(root)
+            except OSError:
+                if not root.is_dir():
+                    raise
+    storage = root / 'WebView'
+    storage.mkdir(parents=True, exist_ok=True)
+    return storage
 
 
 class Blob(ctypes.Structure):
@@ -25,7 +51,7 @@ def transform(data, encrypt):
 
 
 def path():
-    return Path(os.environ['LOCALAPPDATA']) / 'goonTV' / 'provider.dat'
+    return profile_dir() / 'provider.dat'
 
 
 def save(profile):

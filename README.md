@@ -10,17 +10,45 @@ A desktop IPTV player for Windows 10 and 11 (64-bit). Connect your own Xtream-co
 
 Playback requires an internet connection and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). The app opens in its own window. The packaged app includes Python.
 
-## Watching TV
+## Screenshots
 
-- Browse recent channels and favorites. Search categories or select **Manage** to hide groups separately for live TV, movies and series.
-- Find programs airing now in **TV Guide**. Refresh listings on demand or schedule updates while the app is running.
+These screenshots show the Windows app with fictional channels and programs. Your provider supplies the actual lineup.
+
+### Live TV
+
+Search channels by name, filter by category, or select the heart on a channel to add it to **Favorites**.
+
+![CornPop TV library with a category sidebar, the player, and favorite channels marked with yellow hearts](docs/screenshots/library.png)
+
+### TV guide
+
+Use **Search programs on now** to find a live show across channels. Select a listing for details, then choose **Watch channel**.
+
+![TV guide showing eight channels, a two-hour schedule, and details for the selected program](docs/screenshots/guide.png)
+
+| Manage categories | Schedule guide updates |
+| --- | --- |
+| ![Category manager with two groups hidden and a search field](docs/screenshots/categories.png) | ![EPG settings showing a daily guide refresh at 6 AM](docs/screenshots/schedule.png) |
+| Choose **Manage** in the sidebar to hide groups separately for live TV, movies, and series. Use **Hidden only** to restore them. | Open **EPG settings** in the guide to refresh listings now, at intervals, or at a daily local time while the app is running. |
+
+## Playback controls
+
 - Watch up to four streams, drag them into position and expand the layout in theater mode. Your provider may limit simultaneous connections.
 - Move a stream to a resizable pop-out with its own volume controls.
 - Select **Clip 30s** to save the available last 30 seconds of live TV as an MP4 in Downloads.
 
 ## Privacy
 
-The Windows release stores its profile in `%LOCALAPPDATA%\CornPop TV Friends`. Windows protects the saved provider login for your user account. Select **Disconnect and forget provider** to remove it. Keep playlist URLs, credentials and profile files out of bug reports.
+The [v1.2.0 download](https://github.com/Stelks1/CornPop-TV/releases/tag/v1.2.0) keeps its original profile location. The following paths apply to builds from the current source.
+
+| Windows build | Profile folder |
+| --- | --- |
+| Run from source or standard EXE | `%LOCALAPPDATA%\CornPop TV` |
+| Shared ZIP | `%LOCALAPPDATA%\CornPop TV Beta` |
+
+Close the previous version before opening an updated shared build. On first launch, the app moves your previous shared profile if the Beta folder doesn't already exist.
+
+Windows protects the saved provider login for your user account. Select **Disconnect and forget provider** to remove it. Keep playlist URLs, credentials and profile files out of bug reports.
 
 The app runs a local server on the loopback interface and fetches media and listings from your provider. Use HTTPS when available. Only access and record content you have permission to use.
 
@@ -33,8 +61,6 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
 .\.venv\Scripts\python.exe app\desktop.py
 ```
-
-Source runs and standard EXE builds retain compatibility with earlier local profiles under `%LOCALAPPDATA%\Streamroom` and `%LOCALAPPDATA%\goonTV`. They can reconnect to an account saved there. The release ZIP uses a separate profile.
 
 ## Build and test
 
@@ -52,9 +78,10 @@ To create the Windows distribution with its own profile and bundled notices, run
 
 This writes `dist\CornPop TV - Friends.zip`. The GitHub download uses the filename `CornPop-TV-Windows-x64.zip`.
 
-The tests use a simulated local provider. The second test requires the distribution ZIP and Node.js 22 or newer.
+The profile tests use temporary folders. The guide and packaged app tests use a simulated local provider. The last test requires the distribution ZIP and Node.js 22 or newer.
 
 ```powershell
+.\.venv\Scripts\python.exe tests\test_profiles.py
 .\.venv\Scripts\python.exe tests\test_epg.py
 .\.venv\Scripts\python.exe tests\check_friends.py
 ```

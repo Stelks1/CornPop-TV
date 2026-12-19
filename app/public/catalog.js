@@ -1,4 +1,4 @@
-import { api, itemKey, readSetting, saveSetting } from './shared.js';
+import { api, itemKey, readSetting, saveSetting, viewingKey } from './shared.js';
 
 const apiKinds = { live: 'live', movie: 'vod', series: 'series' };
 
@@ -7,7 +7,7 @@ export let username = '';
 export let profileId = '';
 export let favorites = {};
 function favoriteKey() {
-  return 'streamroom-favorites-' + username;
+  return viewingKey('favorites-' + username);
 }
 
 export function setProfile(name, profile) {

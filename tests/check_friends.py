@@ -54,11 +54,14 @@ with ThreadingHTTPServer(('127.0.0.1',0),Fixture) as server, tempfile.TemporaryD
     legacy=provider_store.path().read_bytes()
     with zipfile.ZipFile('dist/CornPop TV - Friends.zip') as z:
         exe=Path(z.extract('CornPop TV.exe',base))
-    profile=base/'CornPop TV Friends'
+    profile=base/'CornPop TV Beta'
     run(exe,address,'new')
     assert (profile/'WebView').is_dir()
     assert json.loads(provider_store.transform((profile/'provider.dat').read_bytes(),False))['username']=='friend'
+    previous=base/'CornPop TV Friends'
+    profile.rename(previous)
     run(exe,address,'restart')
+    assert not previous.exists() and (profile/'WebView').is_dir()
     assert not (profile/'provider.dat').exists()
     assert provider_store.path().read_bytes()==legacy and set(users)=={'friend'}
     print('PASS isolated storage, no legacy login requests, original fixture unchanged')

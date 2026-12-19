@@ -50,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
 
     @property
     def session_cookie(self):
-        return getattr(self.server, 'session_cookie', 'streamroom')
+        return getattr(self.server, 'session_cookie', 'cornpop_beta' if provider_store.BETA_BUILD else 'cornpop')
 
     def session(self):
         cookie = self.headers.get('Cookie', '')

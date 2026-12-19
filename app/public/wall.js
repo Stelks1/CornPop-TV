@@ -1,4 +1,4 @@
-import { $, element, itemKey, readSetting, saveSetting } from './shared.js';
+import { $, element, itemKey, readSetting, saveSetting, viewingKey } from './shared.js';
 import { createPlayer } from './player.js';
 
 function setTheaterMode(enabled) {
@@ -41,7 +41,7 @@ let movingTile = null;
 export function resetViewing(username) {
   main.player.stop();
   setMultiview(false);
-  historyKey = username ? 'goontv-recent-' + username : '';
+  historyKey = username ? viewingKey('recent-' + username) : '';
   const saved = historyKey && readSetting(historyKey, []);
   recentChannels = Array.isArray(saved)
     ? saved.filter((entry) => entry?.kind === 'live' && entry.id && entry.name).slice(0, 12)
@@ -66,12 +66,13 @@ function renderRecent() {
 }
 
 const transport = $('#transport');
+const transportKey = viewingKey('transport');
 try {
-  if (localStorage.getItem('streamroom-transport') === 'hls') transport.value = 'hls';
+  if (localStorage.getItem(transportKey) === 'hls') transport.value = 'hls';
 } catch {}
 transport.onchange = () => {
   try {
-    localStorage.setItem('streamroom-transport', transport.value);
+    localStorage.setItem(transportKey, transport.value);
   } catch {}
   if (main.player.current?.kind === 'live') main.player.play(main.player.current, transport.value);
 };

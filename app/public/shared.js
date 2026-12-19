@@ -20,6 +20,23 @@ export function itemKey(item) {
   return item.kind + ':' + item.id;
 }
 
+// Older builds used different prefixes on this private WebView origin.
+// Keep the account suffix intact and never replace an existing preference.
+export function viewingKey(suffix) {
+  const key = 'cornpop-' + suffix;
+  try {
+    if (localStorage.getItem(key) === null) {
+      const old = Object.keys(localStorage).find(name =>
+        name.slice(name.indexOf('-')) === '-' + suffix && /^[a-z]+-/.test(name));
+      if (old) {
+        localStorage.setItem(key, localStorage.getItem(old));
+        localStorage.removeItem(old);
+      }
+    }
+  } catch {}
+  return key;
+}
+
 export function readSetting(key, fallback) {
   try {
     return JSON.parse(localStorage.getItem(key)) ?? fallback;

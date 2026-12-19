@@ -2,11 +2,10 @@
 from contextlib import contextmanager
 import ctypes
 import os
-from pathlib import Path
 import sys
 import threading
-import tempfile
 
+import provider_store
 from server import Handler, SESSIONS, ThreadingHTTPServer
 from popout import enable_popout
 
@@ -21,7 +20,7 @@ class DesktopServer(ThreadingHTTPServer):
 def local_server():
     # Keep the same origin for saved favorites, even across app updates.
     try:
-        server = DesktopServer(('127.0.0.1', 8767), Handler)
+        server = DesktopServer(('127.0.0.1', 8778 if provider_store.BETA_BUILD else 8767), Handler)
     except OSError:
         server = DesktopServer(('127.0.0.1', 0), Handler)
         # Loopback cookies are shared across ports in the same WebView profile.
@@ -47,10 +46,14 @@ def main(on_ready=None):
         arguments + ' --autoplay-policy=no-user-gesture-required'
     ).strip()
 
-    # Preserve the original profile directory across the CornPop TV rename.
-    appdata = Path(os.environ.get('LOCALAPPDATA', tempfile.gettempdir()))
-    storage = appdata / 'Streamroom' / 'WebView'
-    storage.mkdir(parents=True, exist_ok=True)
+    try:
+        storage = provider_store.prepare_profile()
+    except OSError:
+        ctypes.windll.user32.MessageBoxW(None,
+            'CornPop TV could not open your saved profile. Close any other copies of CornPop TV '
+            'and try again. If this continues, check your Windows folder permissions.',
+            'CornPop TV', 0x10)
+        sys.exit(1)
     with local_server() as address:
         window = webview.create_window('CornPop TV', address, width=1400, height=960,
                                        min_size=(840, 640), background_color='#101010')

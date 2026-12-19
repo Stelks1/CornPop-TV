@@ -77,8 +77,10 @@ cannot fix a provider or connection that stays slower than the video bitrate.
 
 PRIVACY
 Windows encrypts the saved login for your Windows account. On restart CornPop TV
-reconnects automatically. Disconnect and forget provider removes the saved login. Favorites are saved in local storage. App profile data lives under
-%LOCALAPPDATA%\Streamroom\WebView. No analytics, CDN or external fonts are used.
+reconnects automatically. Disconnect and forget provider removes the saved login.
+The standard app stores its profile under %LOCALAPPDATA%\CornPop TV.
+The shared Windows build uses %LOCALAPPDATA%\CornPop TV Beta.
+No analytics, CDN or external fonts are used.
 Use a provider HTTPS URL when available. The internal server listens only
 on this PC. Do not expose it through port forwarding or public tunnels.
 
