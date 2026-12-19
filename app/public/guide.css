@@ -1,0 +1,303 @@
+.guide-tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0;
+}
+.guide-tools select {
+  max-width: 42%;
+  padding: 10px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+#tvGuide[open] {
+  --channel-width: clamp(155px, 23vw, 320px);
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 20px clamp(14px, 3vw, 44px);
+  border: 0;
+  border-radius: 0;
+  background: #101010;
+  overflow: hidden;
+}
+.epg-head,
+.epg-detail,
+#epgAxis,
+#epgTicks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.epg-head h2 {
+  margin: 0;
+}
+.epg-head #refreshGuide {
+  margin-left: auto;
+  color: var(--accent);
+}
+.epg-head button {
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+#guideCount,
+.guide-message,
+#epgNext {
+  font-size: 13px;
+  color: var(--muted);
+}
+.guide-message,
+.epg-update {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.guide-message {
+  padding: 0 2px 10px;
+}
+#checkMore {
+  padding: 4px 9px;
+  color: var(--accent);
+}
+#epgOptions .eyebrow,
+#epgManual {
+  color: var(--accent);
+}
+#epgNext {
+  display: block;
+  margin-top: 4px;
+}
+.epg-update {
+  padding: 14px;
+  background: #151515;
+  border-radius: 10px;
+  font-size: 14px;
+}
+#epgFrequency {
+  display: block;
+  color: var(--text);
+  background: #161616;
+  border: 1px solid #434343;
+  border-radius: 7px;
+  margin-top: 7px;
+  width: 100%;
+  padding: 12px;
+}
+.epg-update button {
+  white-space: nowrap;
+}
+.guide-tools #programQuery {
+  flex: 1.45;
+  min-width: 195px;
+  border-color: #806d27;
+}
+.guide-tools #guideQuery {
+  flex: 1;
+  min-width: 145px;
+}
+.guide-tools #guideGroup {
+  min-width: 100px;
+  max-width: 22%;
+}
+@media (max-width: 1060px) {
+  #tvGuide .guide-tools {
+    gap: 7px;
+    font-size: 14px;
+  }
+  .guide-tools button {
+    padding: 10px;
+  }
+  .guide-tools #guideGroup {
+    max-width: 17%;
+  }
+}
+.epg-on-now {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #242424;
+  text-align: left;
+}
+.epg-on-now strong {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.selected .epg-on-now {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #3b341f;
+}
+.epg-track.live-result {
+  padding: 4px 6px;
+  min-width: 0;
+  background: none;
+}
+#epgTicks .now-caption {
+  color: var(--accent);
+  width: auto;
+  padding-left: 12px;
+}
+#guideRows .epg-empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 36px;
+}
+.epg-detail > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.epg-detail {
+  min-height: 88px;
+  padding: 14px 0;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.epg-detail h3,
+.epg-detail p {
+  margin: 3px 0;
+}
+.epg-detail small {
+  color: var(--accent);
+}
+.epg-detail p {
+  max-height: 3em;
+  overflow: auto;
+}
+.epg-detail button,
+.guide-tools button {
+  white-space: nowrap;
+}
+#tvGuide .guide-tools {
+  margin: 10px 0;
+}
+.guide-tools input {
+  max-width: 360px;
+}
+#epgAxis {
+  gap: 0;
+  background: #242424;
+  padding-block: 8px;
+}
+#epgDay {
+  width: var(--channel-width);
+  padding-left: 12px;
+}
+#epgTicks {
+  flex: 1;
+  gap: 0;
+}
+#epgTicks span {
+  width: 25%;
+  padding-left: 7px;
+  font-size: 14px;
+}
+#epgScroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  background: #181818;
+}
+#epgScroll:focus-visible {
+  outline: 1px solid #665b32;
+  outline-offset: -1px;
+}
+html:has(#tvGuide[open]) {
+  overflow: hidden;
+}
+@media (max-height: 715px) {
+  #epgOptions {
+    padding: 20px 24px;
+    max-height: calc(100dvh - 24px);
+  }
+  #epgOptions p,
+  #epgOptions label {
+    margin-block: 10px;
+  }
+  #epgOptions h2 {
+    margin-block: 4px;
+    font-size: 25px;
+  }
+}
+#guideRows {
+  position: relative;
+}
+.epg-channel {
+  height: 60px;
+  position: absolute;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: var(--channel-width) 1fr;
+  border-bottom: 1px solid #353535;
+}
+.epg-channel-name {
+  border-radius: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  font-weight: 600;
+  background: #202020;
+}
+.epg-channel.selected .epg-channel-name {
+  color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.epg-track {
+  position: relative;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(25% - 1px),
+    #33322f calc(25% - 1px),
+    #33322f 25%
+  );
+  padding: 15px 8px;
+  color: var(--muted);
+}
+.epg-block {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border: 1px solid #3c3b36;
+  border-radius: 4px;
+  background: #2b2b2b;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  padding: 0 8px;
+  min-width: 0;
+}
+.epg-block.airing {
+  background: #3b341f;
+}
+.epg-block.picked {
+  background: var(--accent);
+  color: #1d1906;
+}
+.epg-marker {
+  position: absolute;
+  inset-block: 0;
+  border-left: 2px solid var(--accent);
+  pointer-events: none;
+}
+.epg-help {
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 8px;
+}

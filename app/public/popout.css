@@ -1,0 +1,162 @@
+:root {
+  color-scheme: dark;
+  --accent: #ffda24;
+  background: #000;
+  color: white;
+  font:
+    13px 'Segoe UI',
+    sans-serif;
+  user-select: none;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  cursor: move;
+}
+video {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#0009, transparent 32%, transparent 64%, #000b);
+  transition: opacity 150ms;
+}
+.controls {
+  position: absolute;
+  inset: auto 12px 9px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+button,
+input {
+  pointer-events: auto;
+  cursor: pointer;
+}
+button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font:
+    16px 'Segoe Fluent Icons',
+    'Segoe MDL2 Assets';
+  text-shadow: 0 1px 4px #000;
+}
+button:hover,
+button:focus-visible {
+  background: #ffffff29;
+  color: var(--accent);
+}
+.enable-sound {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: #141414eb;
+  font:
+    600 13px 'Segoe UI',
+    sans-serif;
+}
+.enable-sound:hover {
+  background: #403610;
+}
+#return,
+#close {
+  position: absolute;
+  top: 9px;
+}
+#return {
+  left: 12px;
+}
+#close {
+  right: 12px;
+}
+.clip {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 12px;
+  width: auto;
+  height: 30px;
+  font: 600 13px 'Segoe UI', sans-serif;
+  color: var(--accent);
+  border-radius: 16px;
+  background: #161616ce;
+}
+.clip[hidden] {
+  display: none;
+}
+.clip:disabled {
+  opacity: 0.6;
+}
+.clip-notice {
+  position: fixed;
+  inset: auto 10px 52px;
+  margin: auto;
+  width: fit-content;
+  padding: 8px 12px;
+  background: #181711ed;
+  color: var(--accent);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.clip-notice.error {
+  color: #ffb4a8;
+}
+#togglePlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(40px, 12vh, 60px);
+  height: clamp(40px, 12vh, 60px);
+  background: #0007;
+  font-size: clamp(20px, 6vh, 28px);
+}
+#togglePlay:hover {
+  background: #000b;
+}
+#volume {
+  width: clamp(70px, 26vw, 150px);
+  accent-color: var(--accent);
+  margin: 0;
+}
+output {
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 4px #000;
+  margin-left: 4px;
+}
+#fullscreen {
+  margin-left: auto;
+}
+body.idle .overlay {
+  opacity: 0;
+}
+body.idle .overlay :is(button, input) {
+  pointer-events: none;
+}
+body.idle {
+  cursor: none;
+}
+body.fullscreen {
+  cursor: default;
+}
+body.fullscreen.idle {
+  cursor: none;
+}

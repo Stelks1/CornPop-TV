@@ -1,0 +1,32 @@
+# Local builds and Python environments
+/.venv/
+/build/
+/dist/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.exe
+*.zip
+*.dll
+*.pyd
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# Local accounts, browser storage and playback data
+.env*
+*.dat
+*.log
+*.db
+*.sqlite*
+WebView/
+*.m3u*
+*.ts
+*.mp4
+*.mkv
+*.webm
+*.xml
+*.gz
+*.pem
+*.key

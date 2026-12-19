@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CornPop TV</title>
+    <link rel="icon" href="/cornpop.ico" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/wall.css" />
+    <link rel="stylesheet" href="/guide.css" />
+    <script defer src="/vendor/hls.min.js"></script>
+    <script defer src="/vendor/mpegts.min.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="CornPop TV home">
+        <img class="brand-icon" src="/cornpop.ico" alt="" width="36" height="36" />
+        <span>
+          CornPop
+          <strong>TV</strong>
+        </span>
+      </a>
+      <div class="nav-label">YOUR LIBRARY</div>
+      <nav aria-label="Library">
+        <button class="nav active" data-mode="live">
+          <span>▣</span>
+          Live TV
+          <small>LIVE</small>
+        </button>
+        <button class="nav" id="openGuide">
+          <span aria-hidden="true">▤</span>
+          TV Guide
+        </button>
+        <button class="nav" data-mode="movie">
+          <span>▤</span>
+          Movies
+        </button>
+        <button class="nav" data-mode="series">
+          <span>▦</span>
+          Series
+        </button>
+        <button class="nav" data-mode="favorites">
+          <span>♡</span>
+          Favorites
+        </button>
+      </nav>
+      <div class="category-heading">
+        <span class="nav-label">CATEGORIES</span>
+        <span id="categoryCount">0</span>
+        <button id="manageCategories" aria-haspopup="dialog" hidden>Manage</button>
+      </div>
+      <input
+        type="search"
+        id="categorySearch"
+        aria-label="Search categories"
+        aria-controls="categories"
+        placeholder="Search categories"
+        autocomplete="off"
+        hidden
+      />
+      <div id="categories" class="categories">
+        <p class="muted">Your provider’s categories will appear here.</p>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div class="breadcrumb">
+          Your space
+          <span>/</span>
+          <strong id="crumb">Live TV</strong>
+        </div>
+        <button id="account" class="account">
+          <span class="connection-dot"></span>
+          <span id="accountText">Connect provider</span>
+          <span class="avatar">C</span>
+        </button>
+      </header>
+      <div id="viewTools">
+        <button id="multiToggle" aria-pressed="false">Multiview</button>
+        <button id="wallTheater" hidden>Theater mode</button>
+        <button id="addScreen" hidden>Add screen</button>
+        <label id="targetLabel" hidden>
+          Play selection in
+          <select id="paneTarget">
+            <option value="0">Screen 1</option>
+            <option value="1">Screen 2</option>
+            <option value="2">Screen 3</option>
+            <option value="3">Screen 4</option>
+          </select>
+        </label>
+        <span id="multiHint" hidden>Select a screen, then choose a channel.</span>
+      </div>
+      <div id="wall">
+        <section class="watch-area" id="watchArea">
+          <div class="screen" id="screen">
+            <video id="video" controls playsinline aria-label="IPTV player" hidden></video>
+            <div class="screen-placeholder" id="placeholder">
+              <div class="orbit"><span>▶</span></div>
+              <span class="eyebrow">THE BEST SEAT IS YOURS</span>
+              <h2>Something good is on.</h2>
+              <p>
+                Connect your provider, pick a channel,
+                <br />
+                and settle in.
+              </p>
+              <button class="primary" id="connectHero">Connect your provider</button>
+            </div>
+            <button
+              id="theaterToggle"
+              class="theater-toggle"
+              aria-label="Theater mode"
+              aria-pressed="false"
+              aria-controls="watchArea"
+              aria-keyshortcuts="T"
+              title="Theater mode (T)"
+            >
+              <span aria-hidden="true">&#9645;</span>
+              <span id="theaterLabel">Theater mode</span>
+            </button>
+            <span class="screen-tag">CornPop TV PLAYER</span>
+          </div>
+          <aside class="now-panel">
+            <div class="eyebrow">NOW PLAYING</div>
+            <div class="now-icon">▣</div>
+            <h2 id="nowTitle">
+              Your next watch
+              <br />
+              starts here.
+            </h2>
+            <p id="nowDescription">Select something from your library to start watching.</p>
+            <div id="playStatus" role="status" aria-live="polite">Ready when you are</div>
+            <div class="play-actions" hidden id="playActions">
+              <button id="mainListen">Listen</button>
+              <button id="popout" class="popout" aria-pressed="false" disabled>Pop out</button>
+              <button id="retry">Retry</button>
+              <button id="stop">Stop</button>
+            </div>
+            <label class="transport-control">
+              Live stream
+              <select id="transport">
+                <option value="ts">Continuous (recommended)</option>
+                <option value="hls">HLS (alternative)</option>
+              </select>
+            </label>
+          </aside>
+        </section>
+      </div>
+      <section id="recentSection" hidden>
+        <h2>Recent channels</h2>
+        <div id="recentList"></div>
+      </section>
+      <section class="library">
+        <div class="library-heading">
+          <div>
+            <h2 id="libraryTitle">
+              Find your channel
+              <span id="itemCount">0 channels</span>
+            </h2>
+            <p id="libraryHint">A whole world of television, one click away.</p>
+          </div>
+          <label class="search">
+            <span>⌕</span>
+            <input
+              id="search"
+              type="search"
+              placeholder="Search channels…"
+              aria-label="Search library"
+            />
+          </label>
+        </div>
+        <div class="filter-row">
+          <button class="chip selected" id="allFilter">All channels</button>
+          <button class="chip" id="favoriteFilter">♡ Favorites</button>
+          <span id="selectionLabel">Your personal channel guide</span>
+        </div>
+        <div id="catalogStatus" role="status" aria-live="polite"></div>
+        <div id="grid" class="grid"></div>
+        <div id="empty" class="empty">
+          <div>▦</div>
+          <h3>A world of entertainment awaits.</h3>
+          <p>Add your Xtream Codes details to bring your library to life.</p>
+          <button id="connectEmpty">Set up your connection</button>
+        </div>
+        <button id="loadMore" hidden>Show more</button>
+      </section>
+      <footer>
+        <span>
+          CornPop TV.
+          <span class="muted">A better place to tune in.</span>
+        </span>
+        <span>Private by design. Played locally.</span>
+      </footer>
+    </main>
+    <dialog id="categoryDialog" aria-labelledby="categoryTitle">
+      <div class="eyebrow" id="categoryLibrary"></div>
+      <h2 id="categoryTitle">Manage categories</h2>
+      <p>
+        Checked categories appear in the sidebar. Hiding a category keeps its titles in All
+        categories.
+      </p>
+      <div class="category-filters">
+        <input
+          type="search"
+          id="categoryFilter"
+          placeholder="Search categories"
+          autofocus
+          aria-label="Search all categories"
+          autocomplete="off"
+          aria-controls="categoryChoices"
+        />
+        <label class="check"><input type="checkbox" id="hiddenOnly" /> Hidden only</label>
+      </div>
+      <div class="category-actions">
+        <span id="categorySummary" role="status"></span>
+        <button id="showCategories">Show all</button>
+        <button id="hideCategories">Hide all</button>
+      </div>
+      <div id="categoryChoices" role="group" aria-label="Categories to show"></div>
+      <div class="category-buttons">
+        <button id="cancelCategories">Cancel</button>
+        <button id="saveCategories" class="primary">Save changes</button>
+      </div>
+    </dialog>
+    <dialog id="tvGuide" aria-labelledby="guideTitle">
+      <div class="epg-head">
+        <h2 id="guideTitle">TV Guide</h2>
+        <span id="guideCount"></span>
+        <button id="refreshGuide">Refresh now</button>
+        <button id="epgSettings" aria-haspopup="dialog">EPG settings</button>
+        <button id="closeGuide">Close</button>
+      </div>
+      <section class="epg-detail">
+        <div>
+          <small id="epgMeta">Program details</small>
+          <h3 id="epgName">Select a channel</h3>
+          <p id="epgSynopsis"></p>
+        </div>
+        <button id="epgWatch" disabled>Watch channel</button>
+      </section>
+      <div class="guide-tools">
+        <input
+          type="search"
+          id="programQuery"
+          placeholder="Search programs on now"
+          aria-label="Search programs airing now"
+          autocomplete="off"
+        />
+        <input
+          type="search"
+          id="guideQuery"
+          placeholder="Search channels"
+          aria-label="Search channels"
+        />
+        <select id="guideGroup" aria-label="Channel group"></select>
+        <button id="guidePrev" aria-label="Earlier listings">Earlier</button>
+        <button id="guideNow">Now</button>
+        <button id="guideNext" aria-label="Later listings">Later</button>
+      </div>
+      <div class="guide-message" hidden id="guideMessage">
+        <span role="status" id="guideProgress"></span>
+        <button hidden id="checkMore">Check more channels</button>
+      </div>
+      <div id="epgAxis">
+        <strong id="epgDay"></strong>
+        <div id="epgTicks"></div>
+      </div>
+      <div
+        id="epgScroll"
+        tabindex="0"
+        aria-label="Program guide. Arrow keys browse, Enter watches the selected channel."
+      >
+        <div id="guideRows"></div>
+      </div>
+      <div class="epg-help">Arrow keys to browse · Enter to watch · Esc to close</div>
+    </dialog>
+    <dialog id="epgOptions" aria-labelledby="epgOptionsTitle">
+      <form id="epgForm">
+        <button type="button" class="close" id="cancelEpg" aria-label="Close EPG settings">
+          ×
+        </button>
+        <div class="eyebrow">TV GUIDE</div>
+        <h2 id="epgOptionsTitle">EPG settings</h2>
+        <p>Update program listings while CornPop TV is open, even when the guide is closed.</p>
+        <div class="epg-update">
+          <div>
+            <strong id="epgLast">No refresh yet</strong>
+            <small id="epgNext"></small>
+          </div>
+          <button type="button" id="epgManual">Refresh now</button>
+        </div>
+        <p role="status" id="epgStatus"></p>
+        <label
+          >Automatic refresh
+          <select id="epgFrequency">
+            <option value="off">Off</option>
+            <option value="1">Every hour</option>
+            <option value="3">Every 3 hours</option>
+            <option value="6">Every 6 hours</option>
+            <option value="12">Every 12 hours</option>
+            <option value="daily">Daily at a set time</option>
+          </select>
+        </label>
+        <label id="epgTimeLabel" hidden
+          >Local time
+          <input type="time" id="epgTime" value="06:00" />
+        </label>
+        <p>Missed updates run when you reconnect. Program search can load listings on demand.</p>
+        <button type="submit" class="primary">Save schedule</button>
+      </form>
+    </dialog>
+    <dialog id="loginDialog">
+      <form id="loginForm">
+        <button type="button" class="close" id="closeLogin" aria-label="Close">×</button>
+        <div class="eyebrow">YOUR ENTERTAINMENT, CONNECTED</div>
+        <h2>Bring your TV home.</h2>
+        <p>Enter the Xtream Codes details from your IPTV provider.</p>
+        <label>
+          Paste playlist URL (optional)
+          <input
+            id="playlist"
+            type="password"
+            autocomplete="off"
+            placeholder="Paste your Xtream playlist link"
+          />
+        </label>
+        <label>
+          Server URL
+          <input
+            id="server"
+            type="text"
+            placeholder="http://provider.com:8080"
+            required
+            autocomplete="url"
+            spellcheck="false"
+          />
+        </label>
+        <div class="form-row">
+          <label>
+            Username
+            <input id="username" required autocomplete="username" spellcheck="false" />
+          </label>
+          <label>
+            Password
+            <input id="password" type="password" required autocomplete="current-password" />
+          </label>
+        </div>
+        <label class="check">
+          <input id="showPassword" type="checkbox" />
+          Show password
+        </label>
+        <div id="loginError" class="error" role="alert"></div>
+        <button type="submit" class="primary" id="loginSubmit">Connect provider</button>
+        <p class="privacy">
+          Windows encrypts your saved login for this account. Use Disconnect and forget provider to
+          remove it.
+        </p>
+        <button type="button" id="disconnect" hidden>Disconnect and forget provider</button>
+        <details>
+          <summary>What do I need?</summary>
+          <p>
+            A server address, username, and password from your IPTV subscription. CornPop TV doesn’t
+            supply channels. The player needs compatible video/audio; live channels use continuous
+            MPEG-TS or HLS. Some HEVC, AC-3, or MKV streams may not play.
+          </p>
+        </details>
+      </form>
+    </dialog>
+    <dialog id="episodesDialog">
+      <button class="close" id="closeEpisodes" aria-label="Close">×</button>
+      <div class="eyebrow">PICK AN EPISODE</div>
+      <h2 id="seriesTitle">Series</h2>
+      <div id="episodes"></div>
+    </dialog>
+    <template id="popoutTemplate">
+      <video playsinline disablepictureinpicture></video>
+      <div class="overlay">
+        <button id="return" aria-label="Return to CornPop TV" title="Return to CornPop TV">
+          &#xE8A7;
+        </button>
+        <button id="close" aria-label="Close pop-out" title="Close pop-out">&#xE8BB;</button>
+        <button class="clip" hidden>Clip 30s</button>
+        <button id="togglePlay" aria-label="Pause" title="Pause">&#xE769;</button>
+        <div class="controls">
+          <button id="toggleMute" aria-label="Mute" title="Mute">&#xE995;</button>
+          <input type="range" id="volume" min="0" max="100" aria-label="Volume" />
+          <output for="volume"></output>
+          <button id="fullscreen" aria-label="Fullscreen" title="Fullscreen (F)">&#xE740;</button>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>
